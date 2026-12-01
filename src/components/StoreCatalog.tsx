@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import ProductMedia from "./ProductMedia";
 import CartSummary from "./checkout/CartSummary";
 import { SearchIcon } from "./Icons";
@@ -15,6 +16,16 @@ import { categoryLabel, formatARS } from "@/lib/order";
 import { useStoreCart } from "@/lib/useStoreCart";
 
 type CategoryFilter = "todos" | CatalogCategoryId;
+
+// Existing real presentation photography; replace the two pack images with
+// distinct, verified x4/x8 photos when those assets are available.
+const categoryPhotos: Record<CatalogCategoryId, string> = {
+  fiambres: "/showcase/salame.webp",
+  quesos: "/showcase/picada.webp",
+  "sandwich-x4": "/showcase/sandwiches.webp",
+  "sandwich-x8": "/showcase/sandwiches.webp",
+  pizzas: "/showcase/pizza-jamon.webp",
+};
 
 function normalize(value: string) {
   return value
@@ -159,7 +170,7 @@ export default function StoreCatalog({
   }
 
   return (
-    <div className="relative grid gap-8 xl:grid-cols-[minmax(0,1fr)_410px]">
+    <div className="relative grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] 2xl:grid-cols-[minmax(0,1fr)_360px]">
       <p
         className="sr-only"
         aria-live="polite"
@@ -188,48 +199,43 @@ export default function StoreCatalog({
             />
           </label>
 
-          <div
-            className="mt-4 flex flex-wrap gap-2"
-            aria-label="Filtrar por categoría"
-          >
-            <button
-              type="button"
-              onClick={() =>
-                setCategory("todos")
-              }
-              className={`category-pill soft-press rounded-full border px-4 py-2 text-xs font-black transition ${
-                category === "todos"
-                  ? "border-[#8f1f23] bg-[#8f1f23] text-white"
-                  : "border-[#8f1f23]/15 bg-white text-[#74433a] hover:border-[#8f1f23]/35"
-              }`}
+          <div className="mt-5">
+            <h2 className="font-display text-xl font-black text-[#742026]">Categorías</h2>
+            <div
+              className="mt-3 flex gap-3 overflow-x-auto overscroll-x-contain pb-3"
+              role="group"
+              aria-label="Filtrar por categoría"
             >
-              Todos
-            </button>
-
-            {availableCategories.map(
-              (item) => (
+              <button
+                type="button"
+                onClick={() => setCategory("todos")}
+                aria-pressed={category === "todos"}
+                className={`checkout-focus flex w-24 shrink-0 flex-col items-center gap-2 rounded-xl p-1 text-center text-xs font-bold transition sm:w-28 ${category === "todos" ? "text-[#8f1f23]" : "text-[#58463d]"}`}
+              >
+                <span className={`flex aspect-[5/4] w-full items-center justify-center rounded-2xl border bg-[#f8eee2] text-sm font-black ${category === "todos" ? "border-[#8f1f23] ring-2 ring-[#8f1f23]" : "border-transparent"}`}>Todos</span>
+                Todos los productos
+              </button>
+              {availableCategories.map((item) => (
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() =>
-                    setCategory(item.id)
-                  }
-                  className={`category-pill soft-press rounded-full border px-4 py-2 text-xs font-black transition ${
-                    category === item.id
-                      ? "border-[#8f1f23] bg-[#8f1f23] text-white"
-                      : "border-[#8f1f23]/15 bg-white text-[#74433a] hover:border-[#8f1f23]/35"
-                  }`}
+                  onClick={() => setCategory(item.id)}
+                  aria-pressed={category === item.id}
+                  className={`checkout-focus flex w-24 shrink-0 flex-col items-center gap-2 rounded-xl p-1 text-center text-xs font-bold transition sm:w-28 ${category === item.id ? "text-[#8f1f23]" : "text-[#58463d]"}`}
                 >
+                  <span className={`relative aspect-[5/4] w-full overflow-hidden rounded-2xl border bg-[#f8eee2] ${category === item.id ? "border-[#8f1f23] ring-2 ring-[#8f1f23]" : "border-transparent"}`}>
+                    <Image src={categoryPhotos[item.id]} alt="" fill sizes="112px" className="object-cover" />
+                  </span>
                   {item.label}
                 </button>
-              ),
-            )}
+              ))}
+            </div>
           </div>
         </div>
 
         <div
           key={category}
-          className="catalog-results-enter mt-5 grid gap-4 md:grid-cols-2"
+          className="catalog-results-enter mt-5 grid grid-cols-2 gap-3 2xl:grid-cols-3"
         >
           {filteredProducts.map((product) => {
             const isSelected =
@@ -250,7 +256,7 @@ export default function StoreCatalog({
               <article
                 key={product.id}
                 id={product.id}
-                className={`product-card group rounded-3xl border p-4 sm:p-5 ${
+                className={`product-card group min-w-0 rounded-2xl border p-2.5 sm:p-4 ${
                   isSelected
                     ? "product-card-selected border-[#8f1f23]/45 bg-[#fff8ea] shadow-[0_12px_28px_rgba(143,31,35,0.08)]"
                     : "border-[#7f241f]/10 bg-white/80"
@@ -276,7 +282,7 @@ export default function StoreCatalog({
                       )}
                     </span>
 
-                    <h3 className="font-display mt-3 text-2xl font-black leading-tight text-[#742026]">
+                    <h3 className="font-display mt-3 break-words text-base font-black leading-tight sm:text-xl text-[#742026]">
                       {product.name}
                     </h3>
 
@@ -288,7 +294,7 @@ export default function StoreCatalog({
                   </div>
                 </div>
 
-                <div className="mt-5 flex items-end justify-between gap-3 border-t border-[#8f1f23]/8 pt-4">
+                <div className="mt-4 flex flex-wrap items-end justify-between gap-2 border-t border-[#8f1f23]/8 pt-4">
                   <div>
                     <p className="text-[10px] font-black uppercase tracking-[0.12em] text-[#9b6b2a]">
                       Precio{" "}
@@ -297,7 +303,7 @@ export default function StoreCatalog({
                         : "minorista"}
                     </p>
 
-                    <p className="font-display mt-1 text-2xl font-black text-[#4f251f]">
+                    <p className="font-display mt-1 text-lg font-black sm:text-xl text-[#4f251f]">
                       {typeof price === "number"
                         ? formatARS(price)
                         : "Consultar"}
@@ -359,7 +365,7 @@ export default function StoreCatalog({
       {selectedProducts.length > 0 && (
         <a
           href="#carrito"
-          className="mobile-cart-dock soft-press fixed inset-x-4 bottom-4 z-40 flex items-center justify-between gap-3 rounded-2xl border border-[#c49532]/40 bg-[#fff0b7]/95 px-4 py-3 shadow-[0_16px_40px_rgba(72,42,20,0.22)] backdrop-blur-md xl:hidden"
+          className="mobile-cart-dock soft-press fixed inset-x-4 bottom-4 z-40 flex items-center justify-between gap-3 rounded-2xl border border-[#c49532]/40 bg-[#fff0b7]/95 px-4 py-3 shadow-[0_16px_40px_rgba(72,42,20,0.22)] backdrop-blur-md lg:hidden"
         >
           <span>
             <span className="block text-[10px] font-black uppercase tracking-[0.12em] text-[#956318]">
