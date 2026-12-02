@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { BasketIcon } from "./Icons";
+import { CartIcon } from "./Icons";
 import { useStoreCart } from "@/lib/useStoreCart";
 
 export default function OrderCartButton() {
@@ -55,14 +55,12 @@ export default function OrderCartButton() {
       className="cart-board soft-press relative flex items-center gap-2 px-4 py-2.5 text-sm font-black text-[#1f1a13] transition hover:-translate-y-0.5 hover:shadow-[0_10px_22px_rgba(111,78,24,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8f1f23] focus-visible:ring-offset-2"
       aria-label={
         mode
-          ? `Abrir carrito ${mode}. ${count} productos seleccionados`
-          : `Ver pedidos. ${wholesaleCount} productos mayoristas y ${retailCount} productos minoristas`
+          ? `Mi carrito ${mode}. ${count} productos seleccionados`
+          : `Mi carrito. ${wholesaleCount} productos mayoristas y ${retailCount} productos minoristas`
       }
     >
-      <BasketIcon size={20} />
-      <span className="hidden sm:inline">
-        {mode ? "Mi pedido" : "Mis pedidos"}
-      </span>
+      <CartIcon size={20} />
+      <span className="hidden whitespace-nowrap sm:inline">Mi carrito</span>
       <span
         className={`absolute -right-1 -top-2 flex h-6 min-w-6 items-center justify-center rounded-full border-2 border-[#fff7d1] bg-[#9f1720] px-1 text-xs text-white ${pulse ? "cart-count-pulse" : ""}`}
       >

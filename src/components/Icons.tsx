@@ -37,6 +37,18 @@ export function BasketIcon(props: IconProps) {
   return <BaseIcon {...props}><path d="M5 10h14l-1.2 10H6.2L5 10Z" /><path d="m8 10 4-6 4 6" /><path d="M9 14v3M12 14v3M15 14v3" /></BaseIcon>;
 }
 
+export function CartIcon(props: IconProps) {
+  return <BaseIcon {...props}><path d="M2 3h3l3 12h11l2-8H6" /><circle cx="9" cy="20" r="1" /><circle cx="18" cy="20" r="1" /></BaseIcon>;
+}
+
+export function ShoppingBagIcon(props: IconProps) {
+  return <BaseIcon {...props}><path d="M5 7h14l1 14H4L5 7Z" /><path d="M8 9V6a4 4 0 0 1 8 0v3" /></BaseIcon>;
+}
+
+export function MenuIcon(props: IconProps) {
+  return <BaseIcon {...props}><path d="M4 6h16M4 12h16M4 18h16" /></BaseIcon>;
+}
+
 export function StoreIcon(props: IconProps) {
   return <BaseIcon {...props}><path d="M4 10v10h16V10" /><path d="M3 10h18l-2-6H5l-2 6Z" /><path d="M8 20v-6h8v6" /></BaseIcon>;
 }

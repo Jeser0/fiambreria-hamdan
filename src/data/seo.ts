@@ -9,6 +9,12 @@ export const publicPages = {
     description:
       "Fiambres, quesos, pizzas y sándwiches en San Miguel de Tucumán. Fiambrería Hamdan, desde 1992: venta mayorista para comercios y minorista para tu mesa.",
   },
+  store: {
+    path: "/tienda",
+    title: "Tienda minorista y mayorista | Fiambrería Hamdan",
+    description:
+      "Elegí cómo comprar en Fiambrería Hamdan. Accedé a nuestros catálogos minorista y mayorista de fiambres, quesos, pizzas y sándwiches en Tucumán.",
+  },
   wholesale: {
     path: "/mayorista",
     title: "Venta mayorista de alimentos en Tucumán | Fiambrería Hamdan",

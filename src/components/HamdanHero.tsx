@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import HamdiniAnimator from "./HamdiniAnimator";
-import { BasketIcon, PinIcon, SparkIcon, StoreIcon } from "./Icons";
+import { PinIcon, ShoppingBagIcon, SparkIcon } from "./Icons";
 import { business } from "@/data/business";
 
 export default function HamdanHero() {
@@ -32,27 +32,15 @@ export default function HamdanHero() {
             Una fiambrería familiar en el corazón de Tucumán. Fiambres, quesos,
             lácteos, sánguchitos y pizzas, con la misma cercanía de siempre.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-7">
             <Link
-              href="/mayorista"
-              className="cheese-action checkout-focus soft-press inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-black"
+              href="/tienda"
+              className="cheese-action checkout-focus soft-press inline-flex items-center justify-center gap-3 rounded-xl px-7 py-4 text-base font-black"
             >
-              <BasketIcon size={18} />
-              Ver catálogo mayorista <span aria-hidden="true">→</span>
+              <ShoppingBagIcon size={21} />
+              Explorar tienda <span aria-hidden="true">→</span>
             </Link>
-            <Link
-              href="/minorista"
-              className="checkout-focus soft-press inline-flex items-center justify-center gap-2 rounded-xl border border-[#8f1f23]/25 bg-[#fffaf0]/90 px-5 py-3.5 text-sm font-black text-[#7c171c] transition hover:bg-[#fff0d7]"
-            >
-              Comprar por menor <span aria-hidden="true">→</span>
-            </Link>
-            <a
-              href="#nuestros-productos"
-              className="checkout-focus inline-flex items-center gap-2 rounded-lg px-1 py-2 text-sm font-bold text-[#795329]"
-            >
-              <StoreIcon size={17} />
-              Explorar secciones <span aria-hidden="true">↓</span>
-            </a>
+            <p className="mt-3 text-sm text-[#795f4d]">Compras minoristas y mayoristas</p>
           </div>
         </div>
         <div className="hero-scene">
