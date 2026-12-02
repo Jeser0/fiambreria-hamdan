@@ -20,7 +20,7 @@ export default function ProductShowcase() {
     <section
       id="nuestros-productos"
       aria-labelledby="showcase-title"
-      className="scroll-mt-40 border-y border-[#7f241f]/8 bg-[#fff6e6] py-12 lg:py-16"
+      className="scroll-mt-40 border-b border-[#7f241f]/8 bg-[#fff6e6] py-12 lg:py-16"
     >
       <div className="mx-auto max-w-[1500px] px-5 sm:px-6 lg:px-8">
         <div className="mb-7 flex items-end justify-between gap-4">

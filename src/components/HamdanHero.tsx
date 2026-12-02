@@ -47,7 +47,7 @@ export default function HamdanHero() {
               Comprar por menor <span aria-hidden="true">→</span>
             </Link>
             <a
-              href="#secciones"
+              href="#nuestros-productos"
               className="checkout-focus inline-flex items-center gap-2 rounded-lg px-1 py-2 text-sm font-bold text-[#795329]"
             >
               <StoreIcon size={17} />
