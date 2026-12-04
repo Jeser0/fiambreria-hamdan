@@ -10,9 +10,11 @@ export default function CentralStore({ initialCatalog }: { initialCatalog: Catal
   const searchParams = useSearchParams();
   const mode = searchParams.get("modo") === "mayorista" ? "mayorista" : "minorista";
   const requestedCategory = searchParams.get("categoria");
-  const category = initialCatalog.categories.some((item) => item.id === requestedCategory)
-    ? requestedCategory as CatalogCategoryId
-    : "todos";
+  const category = requestedCategory === "todos"
+    ? "todos"
+    : initialCatalog.categories.some((item) => item.id === requestedCategory)
+      ? requestedCategory as CatalogCategoryId
+      : null;
   const query = searchParams.get("q") ?? "";
 
   function updateFilters(changes: Record<string, string>, replace = false) {
@@ -28,13 +30,12 @@ export default function CentralStore({ initialCatalog }: { initialCatalog: Catal
   }
 
   return (
-    <section id="catalogo" className="scroll-mt-36 py-8 lg:py-10">
+    <section id="catalogo" className="scroll-mt-36 py-5 lg:py-6">
       <div className="mx-auto max-w-[1500px] px-5 sm:px-6 lg:px-8">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <StoreSwitcher mode={mode} onModeChange={(nextMode) => updateFilters({ modo: nextMode })} />
-          <p className="text-sm font-semibold text-[#795e4f]" role="status">
-            {mode === "mayorista" ? "Precios mayoristas · Mínimos por categoría" : "Precios minoristas · Sin mínimos mayoristas"}
-          </p>
+        <div className="mb-3 flex flex-wrap items-center gap-3">
+          <StoreSwitcher mode={mode} onModeChange={(nextMode) => {
+            if (nextMode !== mode) updateFilters({ modo: nextMode, categoria: "", q: "" });
+          }} />
         </div>
 
         <LiveStoreCatalog
@@ -44,7 +45,7 @@ export default function CentralStore({ initialCatalog }: { initialCatalog: Catal
           filters={{
             category,
             query,
-            onCategoryChange: (nextCategory) => updateFilters({ categoria: nextCategory === "todos" ? "" : nextCategory }),
+            onCategoryChange: (nextCategory) => updateFilters({ categoria: nextCategory, q: nextCategory === "todos" ? "" : query }),
             onQueryChange: (nextQuery) => updateFilters({ q: nextQuery }, true),
           }}
         />

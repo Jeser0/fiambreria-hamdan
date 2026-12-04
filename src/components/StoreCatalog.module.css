@@ -1,0 +1,12 @@
+.enter {
+  animation: catalog-appear 250ms ease-in-out both;
+}
+
+@keyframes catalog-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter { animation: none; }
+}

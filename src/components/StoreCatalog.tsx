@@ -14,12 +14,13 @@ import {
 } from "@/data/catalog";
 import { categoryLabel, formatARS } from "@/lib/order";
 import { useStoreCart } from "@/lib/useStoreCart";
+import styles from "./StoreCatalog.module.css";
 
 type CategoryFilter = "todos" | CatalogCategoryId;
 
 export type StoreCatalogFilters = {
   query: string;
-  category: CategoryFilter;
+  category: CategoryFilter | null;
   onQueryChange: (query: string) => void;
   onCategoryChange: (category: CategoryFilter) => void;
 };
@@ -89,7 +90,7 @@ export default function StoreCatalog({
 
   const [localCategory, setLocalCategory] =
     useState<CategoryFilter>(initialCategory);
-  const category = filters?.category ?? localCategory;
+  const category = filters ? filters.category : localCategory;
   const setCategory = filters?.onCategoryChange ?? setLocalCategory;
 
   const cart = useStoreCart(mode, catalog);
@@ -174,11 +175,26 @@ export default function StoreCatalog({
     }
   }
 
-  return (
-    <div className="relative grid gap-8 xl:grid-cols-[minmax(0,1fr)_410px]">
-      {visualCategories && (
-        <CategoryCards categories={categories} selected={category} onSelect={setCategory} />
-      )}
+  const categoryCards = visualCategories ? (
+    <CategoryCards categories={categories} selected={category} onSelect={setCategory} />
+  ) : null;
+
+  if (visualCategories && category === null) {
+    return (
+      <>
+        {categoryCards}
+        <p role="status" className="mx-auto max-w-xl py-3 text-center text-sm leading-6 text-[#796052]">
+          ¿Qué estás buscando hoy? Seleccioná una categoría para descubrir nuestros productos
+        </p>
+      </>
+    );
+  }
+
+  const catalogContent = (
+    <div
+      key={visualCategories ? `${mode}-${category}` : undefined}
+      className={`relative grid gap-8 xl:grid-cols-[minmax(0,1fr)_410px] ${visualCategories ? styles.enter : ""}`}
+    >
       <p
         className="sr-only"
         aria-live="polite"
@@ -402,4 +418,6 @@ export default function StoreCatalog({
       )}
     </div>
   );
+
+  return <>{categoryCards}{catalogContent}</>;
 }

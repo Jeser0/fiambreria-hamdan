@@ -14,7 +14,7 @@ export default async function TiendaPage() {
     <main className="min-h-screen bg-[#fffaf0] text-[#382a22]">
       <HamdanHeader />
       <section aria-labelledby="store-title" className="paper-surface border-b border-[#7f241f]/10">
-        <div className="mx-auto max-w-[1500px] px-5 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="mx-auto max-w-[1500px] px-5 py-8 sm:px-6 lg:px-8 lg:py-10">
           <p className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.18em] text-[#a26e24]">
             <ShoppingBagIcon size={18} /> Tienda Hamdan
           </p>
