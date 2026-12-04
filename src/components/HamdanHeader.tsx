@@ -3,17 +3,30 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ClipboardList, House, Phone, Store, Users } from "lucide-react";
 import { MenuIcon, WhatsAppIcon } from "./Icons";
 import OrderCartButton from "./OrderCartButton";
 import { whatsappUrl } from "@/data/business";
 
 const navItems = [
-  ["Inicio", "/"],
-  ["Quiénes somos", "/#historia"],
-  ["Tienda", "/tienda"],
-  ["Cómo pedir", "/#como-pedir"],
-  ["Contacto", "/#contacto"],
+  ["Inicio", "/", House],
+  ["Quiénes somos", "/#historia", Users],
+  ["Tienda", "/tienda", Store],
+  ["Cómo pedir", "/#como-pedir", ClipboardList],
+  ["Contacto", "/#contacto", Phone],
 ] as const;
+
+function navigationButtonClassName(active: boolean, store: boolean) {
+  const colors = active
+    ? "border-[#71191d] bg-[#8f1f23] text-[#fff8e9]! hover:border-[#591317] hover:bg-[#71191d]"
+    : store
+      ? "border-[#d6ae55]/60 bg-[#f8e8b6] text-[#67451d]! hover:border-[#bc8e36] hover:bg-[#f2dc9a]"
+      : "border-[#d6ae55]/40 bg-[#fff8e9] text-[#4b362d]! hover:border-[#c39a48] hover:bg-[#f7edda]";
+
+  return `checkout-focus group inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-[11px] border px-3 text-sm font-semibold shadow-[0_2px_6px_rgba(92,54,24,0.06)] transition duration-250 ease-[ease-in-out] hover:shadow-[0_4px_10px_rgba(92,54,24,0.1)] motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.97] motion-reduce:transition-none ${colors}`;
+}
+
+const navigationIconClassName = "shrink-0 transition-transform duration-250 ease-[ease-in-out] motion-safe:group-hover:scale-110 motion-reduce:transition-none";
 
 export default function HamdanHeader() {
   const pathname = usePathname();
@@ -45,16 +58,17 @@ export default function HamdanHeader() {
           </div>
         </Link>
 
-        <nav aria-label="Navegación principal" className="hidden items-center justify-center gap-6 text-sm font-bold text-[#4b362d] xl:flex">
-          {navItems.map(([label, href]) => {
+        <nav aria-label="Navegación principal" className="hidden items-center justify-center gap-2 xl:flex">
+          {navItems.map(([label, href, Icon]) => {
             const active = isActive(href);
             return (
               <Link
                 key={label}
                 href={href}
                 aria-current={active ? (href === pathname ? "page" : "location") : undefined}
-                className={`checkout-focus relative whitespace-nowrap rounded-sm py-3 transition hover:text-[#8f1f23] ${active ? "text-[#8f1f23] after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:bg-[#8f1f23]" : ""}`}
+                className={navigationButtonClassName(active, href === "/tienda")}
               >
+                <Icon size={18} strokeWidth={1.8} aria-hidden="true" className={navigationIconClassName} />
                 {label}
               </Link>
             );
@@ -86,8 +100,8 @@ export default function HamdanHeader() {
               <MenuIcon size={22} />
               <span className="sr-only">Menú principal</span>
             </summary>
-            <nav aria-label="Navegación móvil" className="absolute inset-x-4 top-full mt-2 grid gap-1 rounded-2xl border border-[#7a221f]/10 bg-[#fffaf0] p-3 text-base font-semibold text-[#4b362d] shadow-lg sm:left-auto sm:right-6 sm:w-80 lg:right-8">
-              {navItems.map(([label, href]) => (
+            <nav aria-label="Navegación móvil" className="absolute inset-x-4 top-full mt-2 grid gap-2 rounded-2xl border border-[#7a221f]/10 bg-[#fffaf0] p-3 text-base font-semibold text-[#4b362d] shadow-lg sm:left-auto sm:right-6 sm:w-80 lg:right-8">
+              {navItems.map(([label, href, Icon]) => (
                 <Link
                   key={label}
                   href={href}
@@ -95,8 +109,9 @@ export default function HamdanHeader() {
                   onClick={(event) => {
                     event.currentTarget.closest("details")?.removeAttribute("open");
                   }}
-                  className={`checkout-focus rounded-xl px-4 py-3 transition hover:bg-[#f5e7d4] hover:text-[#8f1f23] ${isActive(href) ? "bg-[#f5e7d4] text-[#8f1f23]" : ""}`}
+                  className={navigationButtonClassName(isActive(href), href === "/tienda")}
                 >
+                  <Icon size={18} strokeWidth={1.8} aria-hidden="true" className={navigationIconClassName} />
                   {label}
                 </Link>
               ))}
