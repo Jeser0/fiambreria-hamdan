@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import ProductMedia from "./ProductMedia";
+import CategoryCards from "./CategoryCards";
 import CartSummary from "./checkout/CartSummary";
 import { SearchIcon } from "./Icons";
 import {
@@ -15,6 +16,13 @@ import { categoryLabel, formatARS } from "@/lib/order";
 import { useStoreCart } from "@/lib/useStoreCart";
 
 type CategoryFilter = "todos" | CatalogCategoryId;
+
+export type StoreCatalogFilters = {
+  query: string;
+  category: CategoryFilter;
+  onQueryChange: (query: string) => void;
+  onCategoryChange: (category: CategoryFilter) => void;
+};
 
 function normalize(value: string) {
   return value
@@ -45,6 +53,8 @@ export default function StoreCatalog({
   catalog,
   categories,
   minimums,
+  visualCategories = false,
+  filters,
 }: {
   mode: StoreMode;
   initialQuery?: string;
@@ -55,6 +65,8 @@ export default function StoreCatalog({
     label: string;
   }[];
   minimums: Partial<Record<CatalogCategoryId, number>>;
+  visualCategories?: boolean;
+  filters?: StoreCatalogFilters;
 }) {
   const products = useMemo(
     () => productsForMode(mode, catalog),
@@ -71,10 +83,14 @@ export default function StoreCatalog({
     [categories, products],
   );
 
-  const [query, setQuery] = useState(initialQuery);
+  const [localQuery, setLocalQuery] = useState(initialQuery);
+  const query = filters?.query ?? localQuery;
+  const setQuery = filters?.onQueryChange ?? setLocalQuery;
 
-  const [category, setCategory] =
+  const [localCategory, setLocalCategory] =
     useState<CategoryFilter>(initialCategory);
+  const category = filters?.category ?? localCategory;
+  const setCategory = filters?.onCategoryChange ?? setLocalCategory;
 
   const cart = useStoreCart(mode, catalog);
   const selected = cart.selected;
@@ -160,6 +176,9 @@ export default function StoreCatalog({
 
   return (
     <div className="relative grid gap-8 xl:grid-cols-[minmax(0,1fr)_410px]">
+      {visualCategories && (
+        <CategoryCards categories={categories} selected={category} onSelect={setCategory} />
+      )}
       <p
         className="sr-only"
         aria-live="polite"
@@ -188,43 +207,45 @@ export default function StoreCatalog({
             />
           </label>
 
-          <div
-            className="mt-4 flex flex-wrap gap-2"
-            aria-label="Filtrar por categoría"
-          >
-            <button
-              type="button"
-              onClick={() =>
-                setCategory("todos")
-              }
-              className={`category-pill soft-press rounded-full border px-4 py-2 text-xs font-black transition ${
-                category === "todos"
-                  ? "border-[#8f1f23] bg-[#8f1f23] text-white"
-                  : "border-[#8f1f23]/15 bg-white text-[#74433a] hover:border-[#8f1f23]/35"
-              }`}
+          {!visualCategories && (
+            <div
+              className="mt-4 flex flex-wrap gap-2"
+              aria-label="Filtrar por categoría"
             >
-              Todos
-            </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setCategory("todos")
+                }
+                className={`category-pill soft-press rounded-full border px-4 py-2 text-xs font-black transition ${
+                  category === "todos"
+                    ? "border-[#8f1f23] bg-[#8f1f23] text-white"
+                    : "border-[#8f1f23]/15 bg-white text-[#74433a] hover:border-[#8f1f23]/35"
+                }`}
+              >
+                Todos
+              </button>
 
-            {availableCategories.map(
-              (item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() =>
-                    setCategory(item.id)
-                  }
-                  className={`category-pill soft-press rounded-full border px-4 py-2 text-xs font-black transition ${
-                    category === item.id
-                      ? "border-[#8f1f23] bg-[#8f1f23] text-white"
-                      : "border-[#8f1f23]/15 bg-white text-[#74433a] hover:border-[#8f1f23]/35"
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ),
-            )}
-          </div>
+              {availableCategories.map(
+                (item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() =>
+                      setCategory(item.id)
+                    }
+                    className={`category-pill soft-press rounded-full border px-4 py-2 text-xs font-black transition ${
+                      category === item.id
+                        ? "border-[#8f1f23] bg-[#8f1f23] text-white"
+                        : "border-[#8f1f23]/15 bg-white text-[#74433a] hover:border-[#8f1f23]/35"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ),
+              )}
+            </div>
+          )}
         </div>
 
         <div

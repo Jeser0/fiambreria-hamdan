@@ -4,6 +4,7 @@ import type { CatalogCategoryId, StoreMode } from "@/data/catalog";
 import type { CatalogSnapshot } from "@/lib/catalog";
 import { useCurrentCatalog } from "@/lib/useCurrentCatalog";
 import StoreCatalog from "./StoreCatalog";
+import type { StoreCatalogFilters } from "./StoreCatalog";
 
 export default function LiveStoreCatalog({
   initialCatalog,
@@ -13,6 +14,8 @@ export default function LiveStoreCatalog({
   mode: StoreMode;
   initialQuery?: string;
   initialCategory?: "todos" | CatalogCategoryId;
+  visualCategories?: boolean;
+  filters?: StoreCatalogFilters;
 }) {
   const { snapshot, minimums, error, refresh } =
     useCurrentCatalog(initialCatalog);
