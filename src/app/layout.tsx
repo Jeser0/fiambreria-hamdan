@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import GoogleAdsTag from "@/components/GoogleAdsTag";
 import MetaPixel from "@/components/MetaPixel";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import CartDrawerProvider from "@/components/cart/CartDrawerProvider";
 import { business } from "@/data/business";
 import { businessStructuredData, publicPageMetadata, publicPages } from "@/data/seo";
 import "./globals.css";
@@ -37,7 +38,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="es-AR">
       <body>
-        {children}
+        <CartDrawerProvider>{children}</CartDrawerProvider>
         <WhatsAppFloat />
         <GoogleAdsTag />
         <MetaPixel />

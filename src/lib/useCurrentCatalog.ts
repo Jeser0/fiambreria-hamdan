@@ -6,6 +6,7 @@ import { catalogMinimums, type CatalogSnapshot } from "./catalog";
 export function useCurrentCatalog(initial: CatalogSnapshot) {
   const [snapshot, updateSnapshot] = useState(initial);
   const [error, setError] = useState("");
+  const [hasRefreshed, setHasRefreshed] = useState(false);
   const request = useRef<AbortController | null>(null);
   const refresh = useCallback(async () => {
     request.current?.abort();
@@ -23,18 +24,22 @@ export function useCurrentCatalog(initial: CatalogSnapshot) {
           JSON.stringify(current) === JSON.stringify(next) ? current : next,
         );
         setError("");
+        setHasRefreshed(true);
       }
     } catch {
-      if (!controller.signal.aborted)
+      if (!controller.signal.aborted) {
         setError(
           "No pudimos actualizar los precios. Intentá nuevamente antes de enviar tu pedido.",
         );
+        setHasRefreshed(true);
+      }
     }
   }, []);
   const setSnapshot = useCallback((next: CatalogSnapshot) => {
     request.current?.abort();
     updateSnapshot(next);
     setError("");
+    setHasRefreshed(true);
   }, []);
   useEffect(() => {
     const onFocus = () => {
@@ -58,6 +63,7 @@ export function useCurrentCatalog(initial: CatalogSnapshot) {
     snapshot,
     minimums: catalogMinimums(snapshot),
     error,
+    hasRefreshed,
     refresh,
     setSnapshot,
   };

@@ -76,24 +76,32 @@ export default function ProductMedia({
   category,
   image,
   imageAlt,
+  compact = false,
 }: {
   name: string;
   category: CatalogCategoryId;
   image?: string;
   imageAlt?: string;
+  compact?: boolean;
 }) {
   if (image) {
     return (
-      <div className="product-media relative aspect-[16/7] overflow-hidden rounded-2xl border border-[#7f241f]/10 bg-[#fff7e7]">
+      <div className={`product-media relative overflow-hidden rounded-2xl border border-[#7f241f]/10 bg-[#fff7e7] ${compact ? "h-20 w-20 shrink-0" : "aspect-[16/7]"}`}>
         <Image
           src={image}
           alt={imageAlt?.trim() || name}
           fill
-          sizes="(max-width: 767px) 92vw, (max-width: 1279px) 44vw, 440px"
-          className="object-contain object-center p-3"
+          sizes={compact ? "80px" : "(max-width: 767px) 92vw, (max-width: 1279px) 44vw, 440px"}
+          className={`object-contain object-center ${compact ? "p-1" : "p-3"}`}
         />
       </div>
     );
+  }
+
+  if (compact) {
+    return <div className="product-media product-media-fallback flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border border-[#d7b261]/28 text-[#9c522c]" aria-label={`${name}, sin fotografía disponible`}>
+      {categoryVisual(category)}
+    </div>;
   }
 
   return (
