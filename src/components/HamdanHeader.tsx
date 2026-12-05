@@ -3,14 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ClipboardList, House, Phone, Store, Users } from "lucide-react";
+import { ClipboardList, House, Phone, Store } from "lucide-react";
 import { MenuIcon, WhatsAppIcon } from "./Icons";
 import OrderCartButton from "./OrderCartButton";
 import { whatsappUrl } from "@/data/business";
 
 const navItems = [
   ["Inicio", "/", House],
-  ["Quiénes somos", "/#historia", Users],
   ["Tienda", "/tienda", Store],
   ["Cómo pedir", "/#como-pedir", ClipboardList],
   ["Contacto", "/#contacto", Phone],
@@ -58,7 +57,7 @@ export default function HamdanHeader() {
           </div>
         </Link>
 
-        <nav aria-label="Navegación principal" className="hidden items-center justify-center gap-2 xl:flex">
+        <nav aria-label="Navegación principal" className="hidden items-center justify-center gap-3 xl:flex">
           {navItems.map(([label, href, Icon]) => {
             const active = isActive(href);
             return (
@@ -109,7 +108,7 @@ export default function HamdanHeader() {
                   onClick={(event) => {
                     event.currentTarget.closest("details")?.removeAttribute("open");
                   }}
-                  className={navigationButtonClassName(isActive(href), href === "/tienda")}
+                  className={`${navigationButtonClassName(isActive(href), href === "/tienda")} justify-center`}
                 >
                   <Icon size={18} strokeWidth={1.8} aria-hidden="true" className={navigationIconClassName} />
                   {label}
