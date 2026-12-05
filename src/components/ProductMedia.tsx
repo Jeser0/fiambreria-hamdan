@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { CatalogCategoryId } from "@/data/catalog";
+import { categoryMedia } from "@/data/category-media";
 
 function CheeseVisual() {
   return (
@@ -77,13 +78,32 @@ export default function ProductMedia({
   image,
   imageAlt,
   compact = false,
+  catalog = false,
 }: {
   name: string;
   category: CatalogCategoryId;
   image?: string;
   imageAlt?: string;
   compact?: boolean;
+  catalog?: boolean;
 }) {
+  if (catalog) {
+    const fallback = categoryMedia.find((item) => item.id === category);
+    const source = image ?? fallback?.src;
+    return (
+      <div className="product-media relative aspect-square overflow-hidden rounded-[14px] border border-[#eeece7] bg-white">
+        {source && <Image
+          src={source}
+          alt={image ? imageAlt?.trim() || name : fallback?.alt || categoryLabel[category]}
+          fill
+          sizes="(max-width: 599px) 46vw, (max-width: 1312px) 38vw, 496px"
+          className={`object-contain object-center ${image ? "" : "p-4 pb-8"}`}
+        />}
+        {!image && <span className="absolute inset-x-1 bottom-2 text-center text-xs text-[#806b58]">Imagen de categoría</span>}
+      </div>
+    );
+  }
+
   if (image) {
     return (
       <div className={`product-media relative overflow-hidden rounded-2xl border border-[#7f241f]/10 bg-[#fff7e7] ${compact ? "h-20 w-20 shrink-0" : "aspect-[16/7]"}`}>
